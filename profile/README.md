@@ -66,12 +66,6 @@ Also works with Claude Desktop, Cursor, Codex, Gemini CLI, VS Code and Windsurf.
 
 <p align="center"><a href="https://docs.scrapier.io/api-reference/?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=all-endpoints"><b>Browse every endpoint &#8594;</b></a></p>
 
-## &#128230; Open-source scrapers
-
-| Repository | What you get |
-|---|---|
-| [**Amazon Products Scraper**](https://github.com/get-scrapier/Amazon-Products-Scraper) | Python client: titles, ratings, attributes, bestseller ranks and A+ content. Sync, async, bulk jobs, CLI. |
-
 ## &#128161; What you can build
 
 <table>
