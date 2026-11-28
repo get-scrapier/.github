@@ -4,10 +4,10 @@
 
 <br><br>
 
-<a href="https://app.scrapier.io/dashboard/api-keys?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=cta-key"><img src="https://img.shields.io/badge/Get_Free_API_Key-FF4F00?style=for-the-badge" alt="Get Free API Key"></a>
-<a href="https://docs.scrapier.io/?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=cta-docs"><img src="https://img.shields.io/badge/Documentation-18181B?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Documentation"></a>
-<a href="https://docs.scrapier.io/ai/mcp/?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=cta-mcp"><img src="https://img.shields.io/badge/MCP_Server-15803D?style=for-the-badge" alt="MCP Server"></a>
-<a href="https://scrapier.io/pricing?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=cta-pricing"><img src="https://img.shields.io/badge/Pricing-2563EB?style=for-the-badge" alt="Pricing"></a>
+<a href="https://app.scrapier.io/dashboard/api-keys?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=cta-key"><img src="https://img.shields.io/badge/Get_Free_API_Key-F4511E?style=for-the-badge" alt="Get Free API Key"></a>
+<a href="https://docs.scrapier.io/?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=cta-docs"><img src="https://img.shields.io/badge/Documentation-111110?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Documentation"></a>
+<a href="https://docs.scrapier.io/ai/mcp/?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=cta-mcp"><img src="https://img.shields.io/badge/MCP_Server-111110?style=for-the-badge" alt="MCP Server"></a>
+<a href="https://scrapier.io/pricing?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=cta-pricing"><img src="https://img.shields.io/badge/Pricing-111110?style=for-the-badge" alt="Pricing"></a>
 
 <h3>Turn public web pages into structured JSON with one HTTPS request.<br>No proxies to rent, no parsers to maintain, no browsers to run.</h3>
 
@@ -101,10 +101,10 @@ Also works with Claude Desktop, Cursor, Codex, Gemini CLI, VS Code and Windsurf.
 <div align="center">
 <br>
 
-<a href="https://scrapier.io?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=social-site"><img src="https://img.shields.io/badge/Website-FF4F00?style=for-the-badge" alt="Website"></a>
+<a href="https://scrapier.io?utm_source=github&utm_medium=referral&utm_campaign=org-profile&utm_content=social-site"><img src="https://img.shields.io/badge/Website-F4511E?style=for-the-badge" alt="Website"></a>
 <a href="https://x.com/scrapier_io"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
 <a href="https://www.linkedin.com/company/scrapierio/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
-<a href="mailto:support@scrapier.io"><img src="https://img.shields.io/badge/Email_Support-18181B?style=for-the-badge" alt="Email Support"></a>
+<a href="mailto:support@scrapier.io"><img src="https://img.shields.io/badge/Email_Support-111110?style=for-the-badge" alt="Email Support"></a>
 
 <br>
 <sub>Collect public data responsibly and follow the laws and terms that apply to you.</sub>

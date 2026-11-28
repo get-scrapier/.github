@@ -8,14 +8,15 @@ OUT = HERE / "profile"
 ART = OUT / "assets"
 BRAND = pathlib.Path(r"D:\Central API\Scrapier Website\scrapier_app\src\assets\brand")
 RAW = "https://raw.githubusercontent.com/get-scrapier/.github/main/profile/assets/"
-ORANGE = "#FF4F00"
+# colours measured on scrapier.io
+ORANGE, INK, MUTED, LINE, PAPER = "#F4511E", "#111110", "#6F6D68", "#DCD9D3", "#FAFAF8"
 SANS = "font-family=\"'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif\""
 MONO = "font-family=\"ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace\""
 KEY = "https://app.scrapier.io/dashboard/api-keys"
 DOCS = "https://docs.scrapier.io"
 
-paths = re.findall(r"<path [^>]+/>", (BRAND / "scrapier-logo-horizontal-reverse.svg").read_text(encoding="utf-8"))
-LOGO = "".join(p.replace("<path ", f'<path class="b{i}" ') for i, p in enumerate(paths[:3])) + "".join(paths[3:])
+paths = re.findall(r"<path [^>]+/>", (BRAND / "scrapier-logo-horizontal-color.svg").read_text(encoding="utf-8"))
+LOGO = ("".join(p.replace("<path ", f'<path class="b{i}" ') for i, p in enumerate(paths[:3])) + "".join(paths[3:])).replace("#FF4F00", ORANGE)
 
 
 def text(x, y, s, size, fill, weight=400, font=SANS, extra=""):
@@ -29,14 +30,14 @@ def banner():
     chips, x = "", 0
     for n in names:
         w = 48 + len(n) * 10
-        chips += (f'<rect x="{x}" y="0" width="{w}" height="38" rx="19" fill="#1F1F1F" stroke="#333"/>'
-                  f'<circle cx="{x+18}" cy="19" r="4" fill="{ORANGE}"/>' + text(x + 30, 25, n, 16, "#D4D4D4", 600))
+        chips += (f'<rect x="{x}" y="0" width="{w}" height="38" rx="19" fill="#FFFFFF" stroke="{LINE}"/>'
+                  f'<circle cx="{x+18}" cy="19" r="4" fill="{ORANGE}"/>' + text(x + 30, 25, n, 16, INK, 600))
         x += w + 14
 
-    def k(s): return f'<tspan fill="#7CC4FF">"{s}"</tspan>'
-    def v(s): return f'<tspan fill="#9BE38B">"{s}"</tspan>'
-    def num(s): return f'<tspan fill="#FF8A4C">{s}</tspan>'
-    code = [f'<tspan fill="#8B8B8B">GET</tspan> /api/v2/{num("amazon-product")}/',
+    def k(s): return f'<tspan fill="#6F6D68">"{s}"</tspan>'
+    def v(s): return f'<tspan fill="#17803D">"{s}"</tspan>'
+    def num(s): return f'<tspan fill="#C2410C">{s}</tspan>'
+    code = [f'<tspan fill="#6F6D68">GET</tspan> /api/v2/{num("amazon-product")}/',
             "{",
             f'  {k("success")}: {num("true")},',
             f'  {k("title")}: {v("Wireless Earbuds Pro")},',
@@ -45,7 +46,7 @@ def banner():
             "}"]
     lines = "".join(
         f'<g class="l" style="animation-delay:{0.3 + i * 0.28:.2f}s">'
-        + text(748, 168 + i * 30, s, 16, "#E5E5E5", font=MONO, extra='xml:space="preserve"') + "</g>"
+        + text(748, 168 + i * 30, s, 16, INK, font=MONO, extra='xml:space="preserve"') + "</g>"
         for i, s in enumerate(code))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w_} {h_}" width="{w_}" height="{h_}" role="img" aria-label="Scrapier: web scraping API for AI agents and developers">
 <style>
@@ -57,25 +58,25 @@ def banner():
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
 <defs>
-<radialGradient id="o"><stop offset="0" stop-color="{ORANGE}" stop-opacity=".45"/><stop offset="1" stop-color="{ORANGE}" stop-opacity="0"/></radialGradient>
-<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".09"/></pattern>
+<radialGradient id="o"><stop offset="0" stop-color="{ORANGE}" stop-opacity=".16"/><stop offset="1" stop-color="{ORANGE}" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="{ORANGE}" opacity=".22"/></pattern>
 <clipPath id="card"><rect width="{w_}" height="{h_}" rx="24"/></clipPath>
 </defs>
 <g clip-path="url(#card)">
-<rect width="{w_}" height="{h_}" fill="#0E0E10"/><rect width="{w_}" height="{h_}" fill="url(#dots)"/>
+<rect width="{w_}" height="{h_}" fill="#FFFFFF"/><rect width="{w_}" height="{h_}" fill="url(#dots)"/>
 <ellipse class="glow" cx="1060" cy="40" rx="520" ry="360" fill="url(#o)"/><ellipse class="glow" cx="40" cy="520" rx="420" ry="260" fill="url(#o)"/>
 <g transform="translate(72,100) scale(.062)">{LOGO}</g>
-{text(70, 214, "Web scraping API", 58, "#FFFFFF", 800, extra='textLength="520" lengthAdjust="spacingAndGlyphs"')}
-{text(70, 282, f'for <tspan fill="{ORANGE}">AI agents</tspan> &amp; devs', 58, "#FFFFFF", 800, extra='textLength="540" lengthAdjust="spacingAndGlyphs"')}
-{text(72, 332, "One request in. Structured JSON out.", 22, "#C4C4C4")}
-{text(72, 366, "180+ endpoints &#183; 35+ platforms &#183; REST + MCP", 22, "#C4C4C4")}
-<rect x="720" y="78" width="500" height="298" rx="16" fill="#161619" stroke="#35353A"/>
+{text(70, 214, "Web scraping API", 58, INK, 800, extra='textLength="520" lengthAdjust="spacingAndGlyphs"')}
+{text(70, 282, f'for <tspan fill="{ORANGE}">AI agents</tspan> &amp; devs', 58, INK, 800, extra='textLength="540" lengthAdjust="spacingAndGlyphs"')}
+{text(72, 332, "One request in. Structured JSON out.", 22, MUTED)}
+{text(72, 366, "180+ endpoints &#183; 35+ platforms &#183; REST + MCP", 22, MUTED)}
+<rect x="720" y="78" width="500" height="298" rx="16" fill="{PAPER}" stroke="{LINE}"/>
 <circle cx="746" cy="104" r="6" fill="#FF5F57"/><circle cx="766" cy="104" r="6" fill="#FEBC2E"/><circle cx="786" cy="104" r="6" fill="#28C840"/>
-<line x1="720" y1="128" x2="1220" y2="128" stroke="#35353A"/>
-{text(1196, 109, "simplified example", 13, "#8B8B92", extra='text-anchor="end"')}
+<line x1="720" y1="128" x2="1220" y2="128" stroke="{LINE}"/>
+{text(1196, 109, "simplified example", 13, MUTED, extra='text-anchor="end"')}
 {lines}
 <g transform="translate(0,438)"><g class="run">{chips}<g transform="translate({x},0)">{chips}</g></g></g>
-</g></svg>'''
+</g><rect x=".75" y=".75" width="{w_-1.5}" height="{h_-1.5}" rx="23" fill="none" stroke="{LINE}" stroke-width="1.5"/></svg>'''
 
 
 def steps():
@@ -85,20 +86,20 @@ def steps():
     g = ""
     for i, (n, t, a, b) in enumerate(items):
         x = i * 434
-        g += (f'<rect x="{x+1}" y="1" width="410" height="188" rx="18" fill="#141416" stroke="#333338" stroke-width="2"/>'
+        g += (f'<rect x="{x+1}" y="1" width="410" height="188" rx="18" fill="{PAPER}" stroke="{LINE}" stroke-width="2"/>'
               f'<rect x="{x+30}" y="28" width="48" height="48" rx="12" fill="{ORANGE}"/>'
               + text(x + 54, 61, n, 26, "#fff", 800, extra='text-anchor="middle"')
-              + text(x + 30, 116, t, 28, "#fff", 700)
-              + text(x + 30, 146, a, 19, "#B4B4B9") + text(x + 30, 171, b, 19, "#B4B4B9"))
+              + text(x + 30, 116, t, 28, INK, 700)
+              + text(x + 30, 146, a, 19, MUTED) + text(x + 30, 171, b, 19, MUTED))
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 190" role="img" '
             f'aria-label="How it works: get a key, send one request, read the JSON">{g}</svg>')
 
 
 def footer():
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 200" role="img" aria-label="Get your free Scrapier API key">'
-            '<rect width="1280" height="200" rx="24" fill="#FF4F00"/>'
+            '<rect width="1280" height="200" rx="24" fill="#F4511E"/>'
             + text(640, 88, "Stop maintaining scrapers. Start shipping.", 42, "#fff", 800, extra='text-anchor="middle"')
-            + '<rect x="495" y="122" width="290" height="48" rx="24" fill="#0E0E10"/>'
+            + '<rect x="495" y="122" width="290" height="48" rx="24" fill="#111110"/>'
             + text(640, 153, "Get your free API key &#8594;", 19, "#fff", 700, extra='text-anchor="middle"') + "</svg>")
 
 
@@ -139,10 +140,10 @@ def readme():
 
 <br><br>
 
-{badge("Get_Free_API_Key", "FF4F00", u(KEY, "cta-key"))}
-{badge("Documentation", "18181B", u(DOCS + "/", "cta-docs"), "readthedocs")}
-{badge("MCP_Server", "15803D", u(DOCS + "/ai/mcp/", "cta-mcp"))}
-{badge("Pricing", "2563EB", u("https://scrapier.io/pricing", "cta-pricing"))}
+{badge("Get_Free_API_Key", "F4511E", u(KEY, "cta-key"))}
+{badge("Documentation", "111110", u(DOCS + "/", "cta-docs"), "readthedocs")}
+{badge("MCP_Server", "111110", u(DOCS + "/ai/mcp/", "cta-mcp"))}
+{badge("Pricing", "111110", u("https://scrapier.io/pricing", "cta-pricing"))}
 
 <h3>Turn public web pages into structured JSON with one HTTPS request.<br>No proxies to rent, no parsers to maintain, no browsers to run.</h3>
 
@@ -233,10 +234,10 @@ Also works with Claude Desktop, Cursor, Codex, Gemini CLI, VS Code and Windsurf.
 <div align="center">
 <br>
 
-{badge("Website", "FF4F00", u("https://scrapier.io", "social-site"))}
+{badge("Website", "F4511E", u("https://scrapier.io", "social-site"))}
 {badge("X", "000000", "https://x.com/scrapier_io", "x")}
 {badge("LinkedIn", "0A66C2", "https://www.linkedin.com/company/scrapierio/")}
-{badge("Email_Support", "18181B", "mailto:support@scrapier.io")}
+{badge("Email_Support", "111110", "mailto:support@scrapier.io")}
 
 <br>
 <sub>Collect public data responsibly and follow the laws and terms that apply to you.</sub>
